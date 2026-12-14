@@ -88,3 +88,9 @@ test('rejects negative rates or hours', () => {
   expect(calculateTotalCosts(20, -2)).toBe(0);
   expect(calculateTotalCosts(-20, -2)).toBe(0);
 });
+
+// Regression: missing or invalid prices are not free skills.
+test('matches only known nonnegative prices within a zero budget', () => {
+  const list = [{ title: 'Free', category: 'Career', price: 0 }, { title: 'Missing', category: 'Career' }, { title: 'Unknown', category: 'Career', price: null }, { title: 'Invalid', category: 'Career', price: -1 }];
+  expect(matchSkillsToUser({ category: 'Career', maxPrice: 0 }, list)).toEqual([list[0]]);
+});
