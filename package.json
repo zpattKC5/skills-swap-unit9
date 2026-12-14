@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "jest --watchAll=false"
+    "test": "jest --watchAll=false --testMatch '**/__tests__/**/*.test.js' && node --test test/skillUtils.test.js"
   },
   "devDependencies": {
     "jest": "^29.7.0"

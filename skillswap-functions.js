@@ -23,7 +23,7 @@ function calculateTotalCosts(hourlyRate, hours) {
   const rate = Number(hourlyRate);
   const duration = Number(hours);
 
-  if (!Number.isFinite(rate) || !Number.isFinite(duration)) {
+  if (!Number.isFinite(rate) || !Number.isFinite(duration) || rate < 0 || duration < 0) {
     return 0;
   }
 
