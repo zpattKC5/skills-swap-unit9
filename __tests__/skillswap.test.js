@@ -81,3 +81,10 @@ test('Free filter returns only zero-priced skills', () => {
   const list = [{ title: 'Free lesson', category: 'Music', price: 0 }, { title: 'Paid lesson', category: 'Music', price: 15 }, { title: 'Unknown', category: 'Career' }];
   expect(filterSkillsByCategory(list, 'Free')).toEqual([list[0]]);
 });
+
+// Regression: invalid negative session inputs must not produce a charge.
+test('rejects negative rates or hours', () => {
+  expect(calculateTotalCosts(-20, 2)).toBe(0);
+  expect(calculateTotalCosts(20, -2)).toBe(0);
+  expect(calculateTotalCosts(-20, -2)).toBe(0);
+});
