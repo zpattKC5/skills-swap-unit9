@@ -44,9 +44,9 @@ function matchSkillsToUser(userNeeds, skills) {
 
   return skills.filter((skill) => {
     const skillCategory = String(skill.category || '').trim().toLowerCase();
-    const price = Number(skill.price ?? 0);
+    const price = skill.price;
 
-    return skillCategory === preferredCategory && price <= maxPrice;
+    return skillCategory === preferredCategory && Number.isFinite(price) && price >= 0 && price <= maxPrice;
   });
 }
 
