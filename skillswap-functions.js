@@ -9,6 +9,10 @@ function filterSkillsByCategory(skills, category) {
     return [...skills];
   }
 
+  if (normalizedCategory === 'free') {
+    return skills.filter((skill) => skill.price === 0);
+  }
+
   return skills.filter((skill) => {
     const skillCategory = String(skill.category || '').trim().toLowerCase();
     return skillCategory === normalizedCategory;
