@@ -75,3 +75,9 @@ describe('matchSkillsToUser', () => {
     ]);
   });
 });
+
+// Regression: free skills must be discoverable across categories.
+test('Free filter returns only zero-priced skills', () => {
+  const list = [{ title: 'Free lesson', category: 'Music', price: 0 }, { title: 'Paid lesson', category: 'Music', price: 15 }, { title: 'Unknown', category: 'Career' }];
+  expect(filterSkillsByCategory(list, 'Free')).toEqual([list[0]]);
+});
